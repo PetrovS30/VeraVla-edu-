@@ -1,0 +1,742 @@
+@import url('./components/button.css');
+
+
+@font-face {
+    font-family: 'Avenir Next Cyr';
+    src: url('../assets/fonts/avenirnextcyr-demi.woff') format('woff');
+    font-weight: 600;
+    /* Demi обычно 600 */
+    font-style: normal;
+    font-display: swap;
+}
+
+
+:root {
+    --color-bg: #ffffff;
+    --color-base-black: #000000;
+    --color-base-white: #ffffff;
+    --color-primary: #0066ff;
+    --color-primary-light: #00E0FF;
+    --color-secondary: #ff6600;
+    --color-border: #e0e0e0;
+}
+
+/* Наследуем шрифт и цвет */
+html {
+    font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    font-size: 16px;
+    line-height: 1.5;
+    -webkit-text-size-adjust: 100%;
+    text-rendering: optimizeLegibility;
+    scroll-behavior: smooth;
+}
+
+html,
+body {
+    height: 100%;
+}
+
+body {
+    font-family: 'Avenir Next Cyr', sans-serif;
+}
+
+.header {
+    background-image: url('../assets/background-image/backgorond-header.png');
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+    width: 100%;
+    min-height: 1006px;
+}
+
+.header__container {
+    position: relative;
+    max-width: 1920px;
+    margin: 0 auto;
+    display: flex;
+}
+
+.header__consultation {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    max-width: 139px;
+    margin: 132px 104px;
+}
+
+.header__consultation-text {
+    writing-mode: vertical-lr;
+    /* Пишем вертикально, сверху вниз */
+    transform: rotate(180deg);
+    /* Переворачиваем, чтобы шёл снизу вверх */
+    padding-bottom: 25px;
+    font-size: 10px;
+    color: #00E0FF;
+    letter-spacing: 0.36em;
+}
+
+.header__intro-container {
+    margin: 30px 10px;
+    padding: 6px 4px;
+}
+
+
+
+.header__intro-text {
+    margin-top: 100px;
+}
+
+.header__intro-welcome {
+    color: #747D81;
+    font-size: 18px;
+    font-weight: 600;
+}
+
+.header__title {
+    font-size: 108px;
+    font-weight: 600;
+    background: linear-gradient(to right, #FFFFFF, #1A3031);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    /* делает текст прозрачным, чтобы был виден фон */
+}
+
+.header__guarantee {
+    margin-top: 75px;
+    display: flex;
+}
+
+.header__subtitle {
+    margin-top: 13px;
+    font-weight: 600;
+    font-size: 18px;
+    color: #FFFFFF;
+    font-weight: 500;
+}
+
+.header__guarantee-text {
+    margin-left: 33px;
+}
+
+.header__guarantee-title {
+    margin-top: 10px;
+    padding-block: 4px;
+    color: #FFFFFF;
+    font-size: 16px;
+}
+
+.header__guarantee-subtitle {
+    padding-block: 7px;
+    padding-right: 7px;
+    margin-block: 4px;
+    font-size: 18px;
+    background: linear-gradient(to right, #00E0FF, #4ABCEC);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+}
+
+.header__cta {
+    margin-top: 100px;
+}
+
+.header__cta-btn {
+    padding: 13px 22px;
+}
+
+.header__phone {
+    position: absolute;
+    top: 70px;
+    right: 20px;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 18px;
+    color: var(--color-base-white);
+}
+
+/* reasons */
+
+.reasons {
+    display: flex;
+    width: 100%;
+    background: linear-gradient(to right, #022335, #0C373D);
+}
+
+.reasons__container {
+    max-width: 1200px;
+    margin: 0 auto 121px;
+    padding-inline: 10px;
+}
+
+.reasons__title {
+    margin-block: 124px 54px;
+    font-size: 54px;
+    font-weight: 600;
+    line-height: 1;
+    color: #FFFFFF;
+}
+
+.reasons__title-change-text {
+    color: #4ABCEC;
+}
+
+.reasons__list {
+    display: grid;
+    grid-template-columns: repeat(12, 1fr);
+    gap: 20px;
+    max-width: 1200px;
+    margin: 0 auto;
+}
+
+/* Верхние 4 карточки — каждая занимает 3 из 12 колонок */
+.reasons__item:nth-child(-n+4) {
+    grid-column: span 3;
+}
+
+/* Нижние 3 карточки — каждая занимает 4 из 12 колонок */
+.reasons__item:nth-child(n+5) {
+    grid-column: span 4;
+}
+
+/* Стили самих карточек  */
+.reasons__item {
+    position: relative;
+    background: linear-gradient(11deg,
+            rgba(0, 224, 255, 1) 0%,
+            rgba(0, 224, 255, 0.49) 100%),
+        linear-gradient(45deg, rgba(255, 255, 255, 0.2), transparent);
+    padding: 24px;
+    min-height: 140px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    border-radius: 20px;
+}
+
+.reasons__item-img {
+    margin-block: 24px 15px;
+    align-self: flex-start;
+}
+
+.reasons__item-text {
+    position: relative;
+    font-size: 15px;
+    color: var(--color-base-white);
+    font-weight: 300;
+}
+
+.persone__item-ellipse {
+    position: absolute;
+    left: 42px;
+    bottom: -2px;
+}
+
+/* artificial intelligence */
+
+.artificial-intelligence {
+    display: flex;
+    width: 100%;
+    background: linear-gradient(to right, #022335, #043A41);
+}
+
+.artificial-intelligence__container {
+    margin: 100px auto 150px;
+    max-width: 800px;
+    width: 100%;
+}
+
+
+
+.artificial-intelligence__title {
+    font-size: 54px;
+    color: #4ABCEC;
+    line-height: 1;
+
+}
+
+.artificial-intelligence__title span {
+    color: var(--color-base-white);
+
+}
+
+.artificial-intelligence__list {
+    margin-top: 64px;
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+}
+
+.artificial-intelligence__item {
+    display: flex;
+    align-items: center;
+    background-color: #03E1FF;
+    gap: 5px;
+    padding-inline: 24px 11px;
+}
+
+/* important */
+
+.important-info {
+    display: flex;
+    background: linear-gradient(to right, #022335, #0C373D);
+    margin: 0 auto;
+}
+
+.important-info__container {
+    max-width: 1195px;
+    margin: 0 auto 100px;
+    padding-inline: 8px;
+}
+
+.important-info__title {
+    max-width: 800px;
+    margin: 100px auto 50px;
+    text-align: center;
+    font-size: 54px;
+    color: #4ABCEC;
+}
+
+.important-info__title span {
+    color: #FFFFFF;
+}
+
+.important-info__list {
+    max-width: 1195px;
+    width: 100%;
+    margin: 0 auto;
+    display: grid;
+    grid-template-columns: repeat(2, minmax(280px, 1fr));
+    column-gap: 28px;
+    row-gap: 46px;
+}
+
+.important-info__item {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+    overflow: hidden;
+}
+
+.important-info__icon {
+    flex-shrink: 1;
+    width: auto;
+    max-width: 35%;
+    height: auto;
+    object-fit: contain;
+}
+
+.important-info__text {
+    font-size: 16px;
+    color: var(--color-base-white);
+    padding: 10px 5px;
+    flex: 1;
+}
+
+/* Отступ у 3-го и 4-го блока */
+.important-info__item:nth-child(3),
+.important-info__item:nth-child(4) {
+    margin-left: 44px;
+}
+
+/* about course */
+
+.about-course {
+    background: linear-gradient(to right, #022335, #0C373D);
+    padding-block: 50px 100px;
+}
+
+.about-course__container {
+    max-width: 1210px;
+    margin: 0 auto;
+    padding-inline: 5px;
+}
+
+.about-course__header {
+    max-width: 1200px;
+    margin: 0 auto;
+}
+
+.about-course__title {
+    font-size: 54px;
+    color: #4ABCEC;
+}
+
+.about-course__title span {
+    color: var(--color-base-white);
+}
+
+.about-course__subtitle {
+    font-size: 18px;
+    color: var(--color-base-white);
+}
+
+
+.about-course__button {
+    display: flex;
+    align-items: center;
+    max-width: 1200px;
+    justify-content: space-between;
+    margin-bottom: 20px;
+    width: 100%;
+    padding: 15px 12px 18px 13px;
+    border-radius: 3px;
+    background: linear-gradient(to right, #073447, #08262B);
+}
+
+.about-course__info {
+    display: flex;
+    gap: 10px;
+    align-items: center;
+}
+
+.about-course__info-circle {
+    width: 15px;
+    height: 15px;
+    border-radius: 50%;
+    background-color: #00E0FF;
+    /* align-self: flex-end; */
+}
+
+.about-course__junior {
+    margin-top: 20px;
+    max-width: 1200px;
+}
+
+.about-course__info {
+    font-size: 24px;
+}
+
+.about-course__icon-wrapper {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 32px;
+    height: 32px;
+    border: 1px solid #03E1FF;
+}
+
+.about-course__level {
+    color: #FFFFFF;
+}
+
+.about-course__duration {
+    color: #08B1B9;
+}
+
+.course-step {
+    display: flex;
+    align-items: flex-start;
+    gap: 1rem;
+    margin-bottom: 1.5rem;
+}
+
+.course-step__circle {
+    width: 22px;
+    height: 22px;
+    border-radius: 50%;
+    background-color: #4ABCEC;
+    color: var(--color-base-black);
+    font-weight: 600;
+    font-size: 16px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+}
+
+.course-step__content {
+    flex: 1;
+}
+
+.course-step__title {
+    font-size: 16px;
+    margin: 0 0 0.25rem;
+    font-weight: 600;
+    color: #4ABCEC;
+}
+
+.course-step__text {
+    margin-top: 12px;
+    font-size: 16px;
+    color: var(--color-base-white);
+    line-height: 1.5;
+    padding-right: 7px;
+}
+
+.about-course__junior-list {
+    margin-block: 30px 55px;
+}
+
+.about-course__dev {
+    background-color: #00E0FF;
+    font-size: 13px;
+    padding: 3px 5px;
+}
+
+/* about-author */
+
+.about-author {
+    background: linear-gradient(to right, #022335, #043A41);
+    padding: 50px 300px;
+    color: var(--color-base-white);
+}
+
+.about-author__container {
+    display: flex;
+}
+
+.about-author__title {
+    font-size: 54px;
+}
+
+.about-author__text {
+    margin-top: 100px;
+    font-size: 15px;
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+}
+
+.about-author__profile {
+    position: relative;
+}
+
+.about-author__details {
+    top: 510px;
+    right: 15px;
+    position: absolute;
+    display: flex;
+    flex-direction: column;
+}
+
+.about-author__name {
+    font-size: 24px;
+    color: #00E0FF;
+    font-weight: 600;
+}
+
+.about-author__position {
+    font-weight: 400;
+    font-size: 14px;
+}
+
+/*  */
+
+.school-announcements {
+    background: linear-gradient(to right, #022335, #0C373D);
+}
+
+.school-announcements__container,
+.school-vacancies__container {
+    max-width: 1920px;
+    margin: 0 auto;
+    padding-inline: 6px;
+}
+
+.school-vacancies__button,
+.school-announcements__button {
+    height: 60px;
+    width: 200px;
+    border: 1px solid #00E0FF;
+    padding: 22px 10px 25px 10px;
+    border-radius: 9px;
+    color: #4ABCEC;
+    font-size: 12px;
+    font-weight: 600;
+}
+
+.school-vacancies__header,
+.school-announcements__header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    max-width: 1200px;
+    margin: 0 auto 80px;
+    padding-top: 88px;
+}
+
+.school-vacancies__title,
+.school-announcements__title {
+    font-size: 54px;
+    font-weight: 500;
+    color: var(--color-base-white);
+}
+
+.school-announcements__list,
+.school-vacancies__list {
+    max-width: 1200px;
+    margin: 0 auto;
+    display: flex;
+    gap: 20px;
+}
+
+.school-announcements__item,
+.school-vacancies__item {
+    flex: 1 1 387px;
+    /* базовая ширина 387px, можно уменьшать и переносить */
+    display: flex;
+    flex-direction: column;
+    min-width: 250px;
+    /* ограничение снизу, чтобы совсем не схлопывалось */
+    margin-bottom: 84px;
+}
+
+.school-announcements__item-header {
+    position: relative;
+    margin-bottom: 29px;
+}
+
+.school-announcements__data {
+    position: absolute;
+    top: 21px;
+    right: 25px;
+    color: var(--color-base-white);
+    font-size: 12px;
+
+}
+
+.school-announcements__subtitle {
+    font-size: 16px;
+    font-weight: 600;
+    color: var(--color-base-white);
+    margin-bottom: 18px;
+}
+
+.school-announcements__text {
+    font-size: 15px;
+    font-weight: 400;
+    color: var(--color-base-white);
+    margin-bottom: 9px;
+    padding-right: 10px;
+}
+
+.school-announcements__more-button {
+    font-size: 12px;
+    color: #4ABCEC;
+    width: 66px;
+    align-items: flex-start;
+}
+
+.school-announcements__image {
+    width: 100%;
+    height: auto;
+    display: block;
+}
+
+/* school-vacancies */
+
+.school-vacancies {
+    background: linear-gradient(to left, #022335, #043A41);
+    color: var(--color-base-white);
+    padding-bottom: 76px;
+}
+
+.school-vacancies__item-header {
+    margin-bottom: 27px;
+}
+
+.school-vacancies__subtitle {
+    margin-bottom: 18px;
+}
+
+.school-vacancies__details {
+    margin-bottom: 9px;
+}
+
+.school-vacancies__more-button {
+    color: #4ABCEC;
+}
+
+.school-vacancies__info-line {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.info-line__dots {
+    flex: 1;
+    border-bottom: 1px dotted #999;
+    /* имитация точек */
+    margin-bottom: 3px;
+    /* чуть сместить вниз, если нужно */
+}
+
+/* footer */
+
+.footer {
+    background: linear-gradient(to right, #022335, #043A41);
+    padding-top: 60px;
+    padding-bottom: 23px;
+}
+
+.footer__top {
+    max-width: 1210px;
+    padding-inline: 5px;
+    margin: 0 auto;
+    display: flex;
+    justify-content: space-between;
+}
+
+.footer__info {
+    display: flex;
+    flex-direction: column;
+    gap: 30px;
+    justify-content: flex-end;
+}
+
+.footer__contacts {
+    display: flex;
+    gap: 36px;
+}
+
+.footer__contact-item {
+    display: flex;
+    gap: 5px;
+}
+
+.footer__contact-icon {}
+
+.footer__socials {
+    display: flex;
+    gap: 14px;
+    align-self: flex-end;
+}
+
+.footer__socials-list {
+    display: flex;
+    gap: 16px;
+}
+
+.footer__bottom {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-block: 46px 17px;
+}
+
+.footer__line {
+    height: 1px;
+    background-color: #00E0FF;
+    /* ✅ лучше, чем border-bottom */
+    width: 100%;
+    /* чтобы занимала всю доступную ширину */
+}
+
+.footer__copyright {
+    white-space: nowrap;
+    /* Чтобы не переносился */
+    color: #fff;
+    font-size: 14px;
+}
+
+.footer__credits {
+    max-width: 1210px;
+    padding-inline: 5px;
+    margin: 0 auto;
+    display: flex;
+    justify-content: flex-end;
+    align-items: center;
+    gap: 12px
+}
